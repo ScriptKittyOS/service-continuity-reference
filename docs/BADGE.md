@@ -80,7 +80,7 @@ This is how the project stands against the passing and silver criteria of the [O
 
 ## Silver
 
-55 criteria: 38 met, 12 not yet, 5 do not apply.
+55 criteria: 39 met, 11 not yet, 5 do not apply.
 
 | Criterion | Level | Answer | Where or why |
 |---|---|---|---|
@@ -90,8 +90,8 @@ This is how the project stands against the passing and silver criteria of the [O
 | governance | MUST | Met | GOVERNANCE.md. |
 | code_of_conduct | MUST | Met | CODE_OF_CONDUCT.md. |
 | roles_responsibilities | MUST | Met | GOVERNANCE.md, "Roles". |
-| access_continuity | MUST | Not yet | There is one maintainer. GOVERNANCE.md says so. |
-| bus_factor | SHOULD | Not yet | One maintainer. |
+| access_continuity | MUST | Met | Two maintainers can each manage issues, merge and release. GOVERNANCE.md, "Continuity of access". |
+| bus_factor | SHOULD | Not yet | Two maintainers, but only one has made significant contributions so far. |
 | documentation_roadmap | MUST | Met | ROADMAP.md. |
 | documentation_architecture | MUST | Met | docs/ARCHITECTURE.md. |
 | documentation_security | MUST | Met | docs/ASSURANCE.md and SECURITY.md. |
