@@ -1,7 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
 # SPDX-License-Identifier: Apache-2.0
 name: Lab checks
-on: [push, pull_request]
+# A pull request is checked once, by its pull_request run. Pushes are checked on main only.
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 # A newer push to the same ref makes the older run pointless.
