@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
 # SPDX-License-Identifier: Apache-2.0
 [toolchain]
-channel = "1.92.0"
+channel = "1.100.1"
 components = ["clippy", "rustfmt"]
 profile = "minimal"
