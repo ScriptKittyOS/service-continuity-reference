@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+# SPDX-License-Identifier: Apache-2.0
+# Copied into a throwaway Phoenix-shaped tree by scripts/checks/selftest.sh.
+# Sobelow should report this file read, which it rates lower than the fully
+# user-controlled kind. The first real run confirms the rating.
+defmodule DemoWeb.PageController do
+  use Phoenix.Controller
+
+  def index(conn, params) do
+    name = Map.get(params, "name", "index")
+    text(conn, File.read!("pages/" <> name))
+  end
+end

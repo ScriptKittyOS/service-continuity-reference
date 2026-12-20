@@ -1,0 +1,1878 @@
+{
+  "version": "0.1.0",
+  "otp": "Erlang/OTP 28 [erts-16.4.0.8] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [jit:ns]\n",
+  "schedulers": 4,
+  "host": "Local isolated Linux sandbox, 4 BEAM schedulers, PostgreSQL on loopback",
+  "elixir": "1.19.5",
+  "pool": 8,
+  "revision": "unversioned",
+  "database": "18.7 (Debian 18.7-1.pgdg13+5)",
+  "run_id": "b3e3dc49-875e-4e44-bf28-0a9c148cbec8",
+  "utc": "2026-12-19T15:04:25.998069Z",
+  "source_sha256": "2baf3c416fe3aa7cae9a62bf2ec5a13651b8c7dd12db9f9a2fd7a195f9262d49",
+  "platform": "x86_64-pc-linux-gnu",
+  "rust": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+  "initial_north_history": 21,
+  "workload": "fixed order, 1 slot per wave, unique random tickets, no HTTP, worker paused, no discarded warmups",
+  "samples": [
+    {
+      "waves": [
+        {
+          "requests": [
+            {
+              "us": 13675,
+              "outcome": "created"
+            }
+          ],
+          "wave": 1,
+          "wall_us": 15117
+        },
+        {
+          "requests": [
+            {
+              "us": 2718,
+              "outcome": "created"
+            }
+          ],
+          "wave": 2,
+          "wall_us": 2867
+        },
+        {
+          "requests": [
+            {
+              "us": 746,
+              "outcome": "created"
+            }
+          ],
+          "wave": 3,
+          "wall_us": 805
+        },
+        {
+          "requests": [
+            {
+              "us": 574,
+              "outcome": "created"
+            }
+          ],
+          "wave": 4,
+          "wall_us": 622
+        },
+        {
+          "requests": [
+            {
+              "us": 600,
+              "outcome": "created"
+            }
+          ],
+          "wave": 5,
+          "wall_us": 644
+        },
+        {
+          "requests": [
+            {
+              "us": 337,
+              "outcome": "created"
+            }
+          ],
+          "wave": 6,
+          "wall_us": 377
+        },
+        {
+          "requests": [
+            {
+              "us": 488,
+              "outcome": "created"
+            }
+          ],
+          "wave": 7,
+          "wall_us": 528
+        },
+        {
+          "requests": [
+            {
+              "us": 491,
+              "outcome": "created"
+            }
+          ],
+          "wave": 8,
+          "wall_us": 537
+        },
+        {
+          "requests": [
+            {
+              "us": 442,
+              "outcome": "created"
+            }
+          ],
+          "wave": 9,
+          "wall_us": 485
+        },
+        {
+          "requests": [
+            {
+              "us": 647,
+              "outcome": "created"
+            }
+          ],
+          "wave": 10,
+          "wall_us": 688
+        }
+      ],
+      "drain_us": 2991,
+      "concurrency": 1,
+      "attempts": 10,
+      "winners": 10,
+      "expected_conflicts": 0,
+      "p50_us": 574,
+      "p95_us": 13675,
+      "p99_us": 13675,
+      "local_deliveries": 20
+    },
+    {
+      "waves": [
+        {
+          "requests": [
+            {
+              "us": 744,
+              "outcome": "created"
+            },
+            {
+              "us": 6781,
+              "outcome": "taken"
+            },
+            {
+              "us": 4825,
+              "outcome": "taken"
+            },
+            {
+              "us": 5043,
+              "outcome": "taken"
+            },
+            {
+              "us": 5166,
+              "outcome": "taken"
+            },
+            {
+              "us": 4903,
+              "outcome": "taken"
+            },
+            {
+              "us": 4573,
+              "outcome": "taken"
+            },
+            {
+              "us": 4460,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 1,
+          "wall_us": 6871
+        },
+        {
+          "requests": [
+            {
+              "us": 3016,
+              "outcome": "created"
+            },
+            {
+              "us": 3709,
+              "outcome": "taken"
+            },
+            {
+              "us": 3782,
+              "outcome": "taken"
+            },
+            {
+              "us": 3806,
+              "outcome": "taken"
+            },
+            {
+              "us": 3580,
+              "outcome": "taken"
+            },
+            {
+              "us": 3689,
+              "outcome": "taken"
+            },
+            {
+              "us": 3681,
+              "outcome": "taken"
+            },
+            {
+              "us": 3697,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 2,
+          "wall_us": 3983
+        },
+        {
+          "requests": [
+            {
+              "us": 679,
+              "outcome": "created"
+            },
+            {
+              "us": 1209,
+              "outcome": "taken"
+            },
+            {
+              "us": 1211,
+              "outcome": "taken"
+            },
+            {
+              "us": 1049,
+              "outcome": "taken"
+            },
+            {
+              "us": 825,
+              "outcome": "taken"
+            },
+            {
+              "us": 791,
+              "outcome": "taken"
+            },
+            {
+              "us": 779,
+              "outcome": "taken"
+            },
+            {
+              "us": 792,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 3,
+          "wall_us": 1505
+        },
+        {
+          "requests": [
+            {
+              "us": 792,
+              "outcome": "created"
+            },
+            {
+              "us": 1129,
+              "outcome": "taken"
+            },
+            {
+              "us": 1117,
+              "outcome": "taken"
+            },
+            {
+              "us": 1084,
+              "outcome": "taken"
+            },
+            {
+              "us": 1072,
+              "outcome": "taken"
+            },
+            {
+              "us": 860,
+              "outcome": "taken"
+            },
+            {
+              "us": 767,
+              "outcome": "taken"
+            },
+            {
+              "us": 744,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 4,
+          "wall_us": 1220
+        },
+        {
+          "requests": [
+            {
+              "us": 809,
+              "outcome": "created"
+            },
+            {
+              "us": 1261,
+              "outcome": "taken"
+            },
+            {
+              "us": 1083,
+              "outcome": "taken"
+            },
+            {
+              "us": 1201,
+              "outcome": "taken"
+            },
+            {
+              "us": 870,
+              "outcome": "taken"
+            },
+            {
+              "us": 851,
+              "outcome": "taken"
+            },
+            {
+              "us": 999,
+              "outcome": "taken"
+            },
+            {
+              "us": 947,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 5,
+          "wall_us": 1340
+        },
+        {
+          "requests": [
+            {
+              "us": 651,
+              "outcome": "created"
+            },
+            {
+              "us": 1076,
+              "outcome": "taken"
+            },
+            {
+              "us": 920,
+              "outcome": "taken"
+            },
+            {
+              "us": 1078,
+              "outcome": "taken"
+            },
+            {
+              "us": 896,
+              "outcome": "taken"
+            },
+            {
+              "us": 768,
+              "outcome": "taken"
+            },
+            {
+              "us": 724,
+              "outcome": "taken"
+            },
+            {
+              "us": 739,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 6,
+          "wall_us": 1220
+        },
+        {
+          "requests": [
+            {
+              "us": 577,
+              "outcome": "created"
+            },
+            {
+              "us": 816,
+              "outcome": "taken"
+            },
+            {
+              "us": 977,
+              "outcome": "taken"
+            },
+            {
+              "us": 973,
+              "outcome": "taken"
+            },
+            {
+              "us": 972,
+              "outcome": "taken"
+            },
+            {
+              "us": 970,
+              "outcome": "taken"
+            },
+            {
+              "us": 751,
+              "outcome": "taken"
+            },
+            {
+              "us": 654,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 7,
+          "wall_us": 1083
+        },
+        {
+          "requests": [
+            {
+              "us": 595,
+              "outcome": "created"
+            },
+            {
+              "us": 779,
+              "outcome": "taken"
+            },
+            {
+              "us": 928,
+              "outcome": "taken"
+            },
+            {
+              "us": 3580,
+              "outcome": "taken"
+            },
+            {
+              "us": 799,
+              "outcome": "taken"
+            },
+            {
+              "us": 770,
+              "outcome": "taken"
+            },
+            {
+              "us": 664,
+              "outcome": "taken"
+            },
+            {
+              "us": 627,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 8,
+          "wall_us": 3776
+        },
+        {
+          "requests": [
+            {
+              "us": 522,
+              "outcome": "created"
+            },
+            {
+              "us": 862,
+              "outcome": "taken"
+            },
+            {
+              "us": 930,
+              "outcome": "taken"
+            },
+            {
+              "us": 976,
+              "outcome": "taken"
+            },
+            {
+              "us": 905,
+              "outcome": "taken"
+            },
+            {
+              "us": 690,
+              "outcome": "taken"
+            },
+            {
+              "us": 717,
+              "outcome": "taken"
+            },
+            {
+              "us": 692,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 9,
+          "wall_us": 1086
+        },
+        {
+          "requests": [
+            {
+              "us": 887,
+              "outcome": "created"
+            },
+            {
+              "us": 1273,
+              "outcome": "taken"
+            },
+            {
+              "us": 1594,
+              "outcome": "taken"
+            },
+            {
+              "us": 1257,
+              "outcome": "taken"
+            },
+            {
+              "us": 1042,
+              "outcome": "taken"
+            },
+            {
+              "us": 985,
+              "outcome": "taken"
+            },
+            {
+              "us": 980,
+              "outcome": "taken"
+            },
+            {
+              "us": 1213,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 10,
+          "wall_us": 1699
+        }
+      ],
+      "drain_us": 2359,
+      "concurrency": 8,
+      "attempts": 80,
+      "winners": 10,
+      "expected_conflicts": 70,
+      "p50_us": 970,
+      "p95_us": 4825,
+      "p99_us": 6781,
+      "local_deliveries": 20
+    },
+    {
+      "waves": [
+        {
+          "requests": [
+            {
+              "us": 647,
+              "outcome": "created"
+            },
+            {
+              "us": 1110,
+              "outcome": "taken"
+            },
+            {
+              "us": 1185,
+              "outcome": "taken"
+            },
+            {
+              "us": 1006,
+              "outcome": "taken"
+            },
+            {
+              "us": 1020,
+              "outcome": "taken"
+            },
+            {
+              "us": 1164,
+              "outcome": "taken"
+            },
+            {
+              "us": 1194,
+              "outcome": "taken"
+            },
+            {
+              "us": 1045,
+              "outcome": "taken"
+            },
+            {
+              "us": 1223,
+              "outcome": "taken"
+            },
+            {
+              "us": 1084,
+              "outcome": "taken"
+            },
+            {
+              "us": 1150,
+              "outcome": "taken"
+            },
+            {
+              "us": 857,
+              "outcome": "taken"
+            },
+            {
+              "us": 1124,
+              "outcome": "taken"
+            },
+            {
+              "us": 1213,
+              "outcome": "taken"
+            },
+            {
+              "us": 1121,
+              "outcome": "taken"
+            },
+            {
+              "us": 1436,
+              "outcome": "taken"
+            },
+            {
+              "us": 1525,
+              "outcome": "taken"
+            },
+            {
+              "us": 1626,
+              "outcome": "taken"
+            },
+            {
+              "us": 2125,
+              "outcome": "taken"
+            },
+            {
+              "us": 1755,
+              "outcome": "taken"
+            },
+            {
+              "us": 2269,
+              "outcome": "taken"
+            },
+            {
+              "us": 2282,
+              "outcome": "taken"
+            },
+            {
+              "us": 2074,
+              "outcome": "taken"
+            },
+            {
+              "us": 1340,
+              "outcome": "taken"
+            },
+            {
+              "us": 1324,
+              "outcome": "taken"
+            },
+            {
+              "us": 1929,
+              "outcome": "taken"
+            },
+            {
+              "us": 2163,
+              "outcome": "taken"
+            },
+            {
+              "us": 1073,
+              "outcome": "taken"
+            },
+            {
+              "us": 1069,
+              "outcome": "taken"
+            },
+            {
+              "us": 1244,
+              "outcome": "taken"
+            },
+            {
+              "us": 1970,
+              "outcome": "taken"
+            },
+            {
+              "us": 1940,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 1,
+          "wall_us": 4072
+        },
+        {
+          "requests": [
+            {
+              "us": 953,
+              "outcome": "created"
+            },
+            {
+              "us": 1170,
+              "outcome": "taken"
+            },
+            {
+              "us": 1220,
+              "outcome": "taken"
+            },
+            {
+              "us": 960,
+              "outcome": "taken"
+            },
+            {
+              "us": 920,
+              "outcome": "taken"
+            },
+            {
+              "us": 881,
+              "outcome": "taken"
+            },
+            {
+              "us": 651,
+              "outcome": "taken"
+            },
+            {
+              "us": 778,
+              "outcome": "taken"
+            },
+            {
+              "us": 1375,
+              "outcome": "taken"
+            },
+            {
+              "us": 1030,
+              "outcome": "taken"
+            },
+            {
+              "us": 1293,
+              "outcome": "taken"
+            },
+            {
+              "us": 1188,
+              "outcome": "taken"
+            },
+            {
+              "us": 1376,
+              "outcome": "taken"
+            },
+            {
+              "us": 1109,
+              "outcome": "taken"
+            },
+            {
+              "us": 1262,
+              "outcome": "taken"
+            },
+            {
+              "us": 1435,
+              "outcome": "taken"
+            },
+            {
+              "us": 1273,
+              "outcome": "taken"
+            },
+            {
+              "us": 1515,
+              "outcome": "taken"
+            },
+            {
+              "us": 1802,
+              "outcome": "taken"
+            },
+            {
+              "us": 1772,
+              "outcome": "taken"
+            },
+            {
+              "us": 1788,
+              "outcome": "taken"
+            },
+            {
+              "us": 1945,
+              "outcome": "taken"
+            },
+            {
+              "us": 1849,
+              "outcome": "taken"
+            },
+            {
+              "us": 1823,
+              "outcome": "taken"
+            },
+            {
+              "us": 2140,
+              "outcome": "taken"
+            },
+            {
+              "us": 1983,
+              "outcome": "taken"
+            },
+            {
+              "us": 2294,
+              "outcome": "taken"
+            },
+            {
+              "us": 2514,
+              "outcome": "taken"
+            },
+            {
+              "us": 2381,
+              "outcome": "taken"
+            },
+            {
+              "us": 2404,
+              "outcome": "taken"
+            },
+            {
+              "us": 2460,
+              "outcome": "taken"
+            },
+            {
+              "us": 2528,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 2,
+          "wall_us": 3414
+        },
+        {
+          "requests": [
+            {
+              "us": 1160,
+              "outcome": "taken"
+            },
+            {
+              "us": 857,
+              "outcome": "created"
+            },
+            {
+              "us": 1755,
+              "outcome": "taken"
+            },
+            {
+              "us": 1799,
+              "outcome": "taken"
+            },
+            {
+              "us": 1106,
+              "outcome": "taken"
+            },
+            {
+              "us": 1017,
+              "outcome": "taken"
+            },
+            {
+              "us": 1205,
+              "outcome": "taken"
+            },
+            {
+              "us": 1361,
+              "outcome": "taken"
+            },
+            {
+              "us": 1443,
+              "outcome": "taken"
+            },
+            {
+              "us": 1279,
+              "outcome": "taken"
+            },
+            {
+              "us": 1533,
+              "outcome": "taken"
+            },
+            {
+              "us": 1791,
+              "outcome": "taken"
+            },
+            {
+              "us": 2058,
+              "outcome": "taken"
+            },
+            {
+              "us": 1871,
+              "outcome": "taken"
+            },
+            {
+              "us": 1740,
+              "outcome": "taken"
+            },
+            {
+              "us": 1951,
+              "outcome": "taken"
+            },
+            {
+              "us": 2006,
+              "outcome": "taken"
+            },
+            {
+              "us": 1984,
+              "outcome": "taken"
+            },
+            {
+              "us": 2470,
+              "outcome": "taken"
+            },
+            {
+              "us": 2094,
+              "outcome": "taken"
+            },
+            {
+              "us": 2101,
+              "outcome": "taken"
+            },
+            {
+              "us": 3246,
+              "outcome": "taken"
+            },
+            {
+              "us": 2776,
+              "outcome": "taken"
+            },
+            {
+              "us": 2228,
+              "outcome": "taken"
+            },
+            {
+              "us": 3374,
+              "outcome": "taken"
+            },
+            {
+              "us": 2839,
+              "outcome": "taken"
+            },
+            {
+              "us": 3253,
+              "outcome": "taken"
+            },
+            {
+              "us": 2761,
+              "outcome": "taken"
+            },
+            {
+              "us": 3208,
+              "outcome": "taken"
+            },
+            {
+              "us": 3535,
+              "outcome": "taken"
+            },
+            {
+              "us": 3575,
+              "outcome": "taken"
+            },
+            {
+              "us": 3330,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 3,
+          "wall_us": 4142
+        },
+        {
+          "requests": [
+            {
+              "us": 862,
+              "outcome": "created"
+            },
+            {
+              "us": 1208,
+              "outcome": "taken"
+            },
+            {
+              "us": 1050,
+              "outcome": "taken"
+            },
+            {
+              "us": 1132,
+              "outcome": "taken"
+            },
+            {
+              "us": 1137,
+              "outcome": "taken"
+            },
+            {
+              "us": 1117,
+              "outcome": "taken"
+            },
+            {
+              "us": 1107,
+              "outcome": "taken"
+            },
+            {
+              "us": 1126,
+              "outcome": "taken"
+            },
+            {
+              "us": 1578,
+              "outcome": "taken"
+            },
+            {
+              "us": 1397,
+              "outcome": "taken"
+            },
+            {
+              "us": 1686,
+              "outcome": "taken"
+            },
+            {
+              "us": 1723,
+              "outcome": "taken"
+            },
+            {
+              "us": 1720,
+              "outcome": "taken"
+            },
+            {
+              "us": 1660,
+              "outcome": "taken"
+            },
+            {
+              "us": 1607,
+              "outcome": "taken"
+            },
+            {
+              "us": 1597,
+              "outcome": "taken"
+            },
+            {
+              "us": 1781,
+              "outcome": "taken"
+            },
+            {
+              "us": 2289,
+              "outcome": "taken"
+            },
+            {
+              "us": 2156,
+              "outcome": "taken"
+            },
+            {
+              "us": 2074,
+              "outcome": "taken"
+            },
+            {
+              "us": 1886,
+              "outcome": "taken"
+            },
+            {
+              "us": 1892,
+              "outcome": "taken"
+            },
+            {
+              "us": 1954,
+              "outcome": "taken"
+            },
+            {
+              "us": 1989,
+              "outcome": "taken"
+            },
+            {
+              "us": 1996,
+              "outcome": "taken"
+            },
+            {
+              "us": 2577,
+              "outcome": "taken"
+            },
+            {
+              "us": 2636,
+              "outcome": "taken"
+            },
+            {
+              "us": 2564,
+              "outcome": "taken"
+            },
+            {
+              "us": 2562,
+              "outcome": "taken"
+            },
+            {
+              "us": 2592,
+              "outcome": "taken"
+            },
+            {
+              "us": 2618,
+              "outcome": "taken"
+            },
+            {
+              "us": 2461,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 4,
+          "wall_us": 3339
+        },
+        {
+          "requests": [
+            {
+              "us": 607,
+              "outcome": "created"
+            },
+            {
+              "us": 1305,
+              "outcome": "taken"
+            },
+            {
+              "us": 966,
+              "outcome": "taken"
+            },
+            {
+              "us": 1223,
+              "outcome": "taken"
+            },
+            {
+              "us": 741,
+              "outcome": "taken"
+            },
+            {
+              "us": 686,
+              "outcome": "taken"
+            },
+            {
+              "us": 986,
+              "outcome": "taken"
+            },
+            {
+              "us": 944,
+              "outcome": "taken"
+            },
+            {
+              "us": 1055,
+              "outcome": "taken"
+            },
+            {
+              "us": 1364,
+              "outcome": "taken"
+            },
+            {
+              "us": 1222,
+              "outcome": "taken"
+            },
+            {
+              "us": 1301,
+              "outcome": "taken"
+            },
+            {
+              "us": 1910,
+              "outcome": "taken"
+            },
+            {
+              "us": 1578,
+              "outcome": "taken"
+            },
+            {
+              "us": 1726,
+              "outcome": "taken"
+            },
+            {
+              "us": 1716,
+              "outcome": "taken"
+            },
+            {
+              "us": 2237,
+              "outcome": "taken"
+            },
+            {
+              "us": 680,
+              "outcome": "taken"
+            },
+            {
+              "us": 802,
+              "outcome": "taken"
+            },
+            {
+              "us": 984,
+              "outcome": "taken"
+            },
+            {
+              "us": 1010,
+              "outcome": "taken"
+            },
+            {
+              "us": 1185,
+              "outcome": "taken"
+            },
+            {
+              "us": 1556,
+              "outcome": "taken"
+            },
+            {
+              "us": 1472,
+              "outcome": "taken"
+            },
+            {
+              "us": 1509,
+              "outcome": "taken"
+            },
+            {
+              "us": 1903,
+              "outcome": "taken"
+            },
+            {
+              "us": 2126,
+              "outcome": "taken"
+            },
+            {
+              "us": 1863,
+              "outcome": "taken"
+            },
+            {
+              "us": 1946,
+              "outcome": "taken"
+            },
+            {
+              "us": 2003,
+              "outcome": "taken"
+            },
+            {
+              "us": 2062,
+              "outcome": "taken"
+            },
+            {
+              "us": 2041,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 5,
+          "wall_us": 3282
+        },
+        {
+          "requests": [
+            {
+              "us": 717,
+              "outcome": "created"
+            },
+            {
+              "us": 969,
+              "outcome": "taken"
+            },
+            {
+              "us": 1046,
+              "outcome": "taken"
+            },
+            {
+              "us": 917,
+              "outcome": "taken"
+            },
+            {
+              "us": 931,
+              "outcome": "taken"
+            },
+            {
+              "us": 1077,
+              "outcome": "taken"
+            },
+            {
+              "us": 805,
+              "outcome": "taken"
+            },
+            {
+              "us": 983,
+              "outcome": "taken"
+            },
+            {
+              "us": 1711,
+              "outcome": "taken"
+            },
+            {
+              "us": 1412,
+              "outcome": "taken"
+            },
+            {
+              "us": 1654,
+              "outcome": "taken"
+            },
+            {
+              "us": 1389,
+              "outcome": "taken"
+            },
+            {
+              "us": 1473,
+              "outcome": "taken"
+            },
+            {
+              "us": 1185,
+              "outcome": "taken"
+            },
+            {
+              "us": 1390,
+              "outcome": "taken"
+            },
+            {
+              "us": 1498,
+              "outcome": "taken"
+            },
+            {
+              "us": 1486,
+              "outcome": "taken"
+            },
+            {
+              "us": 960,
+              "outcome": "taken"
+            },
+            {
+              "us": 1264,
+              "outcome": "taken"
+            },
+            {
+              "us": 2012,
+              "outcome": "taken"
+            },
+            {
+              "us": 1927,
+              "outcome": "taken"
+            },
+            {
+              "us": 2012,
+              "outcome": "taken"
+            },
+            {
+              "us": 1976,
+              "outcome": "taken"
+            },
+            {
+              "us": 1782,
+              "outcome": "taken"
+            },
+            {
+              "us": 1423,
+              "outcome": "taken"
+            },
+            {
+              "us": 1655,
+              "outcome": "taken"
+            },
+            {
+              "us": 1822,
+              "outcome": "taken"
+            },
+            {
+              "us": 1790,
+              "outcome": "taken"
+            },
+            {
+              "us": 1942,
+              "outcome": "taken"
+            },
+            {
+              "us": 1959,
+              "outcome": "taken"
+            },
+            {
+              "us": 2133,
+              "outcome": "taken"
+            },
+            {
+              "us": 2084,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 6,
+          "wall_us": 3179
+        },
+        {
+          "requests": [
+            {
+              "us": 763,
+              "outcome": "created"
+            },
+            {
+              "us": 1043,
+              "outcome": "taken"
+            },
+            {
+              "us": 1002,
+              "outcome": "taken"
+            },
+            {
+              "us": 980,
+              "outcome": "taken"
+            },
+            {
+              "us": 824,
+              "outcome": "taken"
+            },
+            {
+              "us": 783,
+              "outcome": "taken"
+            },
+            {
+              "us": 809,
+              "outcome": "taken"
+            },
+            {
+              "us": 750,
+              "outcome": "taken"
+            },
+            {
+              "us": 1973,
+              "outcome": "taken"
+            },
+            {
+              "us": 1966,
+              "outcome": "taken"
+            },
+            {
+              "us": 1895,
+              "outcome": "taken"
+            },
+            {
+              "us": 1934,
+              "outcome": "taken"
+            },
+            {
+              "us": 2030,
+              "outcome": "taken"
+            },
+            {
+              "us": 5156,
+              "outcome": "taken"
+            },
+            {
+              "us": 2497,
+              "outcome": "taken"
+            },
+            {
+              "us": 2513,
+              "outcome": "taken"
+            },
+            {
+              "us": 2702,
+              "outcome": "taken"
+            },
+            {
+              "us": 2553,
+              "outcome": "taken"
+            },
+            {
+              "us": 2543,
+              "outcome": "taken"
+            },
+            {
+              "us": 2703,
+              "outcome": "taken"
+            },
+            {
+              "us": 2695,
+              "outcome": "taken"
+            },
+            {
+              "us": 1028,
+              "outcome": "taken"
+            },
+            {
+              "us": 1008,
+              "outcome": "taken"
+            },
+            {
+              "us": 1127,
+              "outcome": "taken"
+            },
+            {
+              "us": 1677,
+              "outcome": "taken"
+            },
+            {
+              "us": 1000,
+              "outcome": "taken"
+            },
+            {
+              "us": 1176,
+              "outcome": "taken"
+            },
+            {
+              "us": 999,
+              "outcome": "taken"
+            },
+            {
+              "us": 1072,
+              "outcome": "taken"
+            },
+            {
+              "us": 1632,
+              "outcome": "taken"
+            },
+            {
+              "us": 2780,
+              "outcome": "taken"
+            },
+            {
+              "us": 2816,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 7,
+          "wall_us": 5701
+        },
+        {
+          "requests": [
+            {
+              "us": 952,
+              "outcome": "created"
+            },
+            {
+              "us": 1341,
+              "outcome": "taken"
+            },
+            {
+              "us": 1347,
+              "outcome": "taken"
+            },
+            {
+              "us": 963,
+              "outcome": "taken"
+            },
+            {
+              "us": 1074,
+              "outcome": "taken"
+            },
+            {
+              "us": 1023,
+              "outcome": "taken"
+            },
+            {
+              "us": 1045,
+              "outcome": "taken"
+            },
+            {
+              "us": 1015,
+              "outcome": "taken"
+            },
+            {
+              "us": 1946,
+              "outcome": "taken"
+            },
+            {
+              "us": 1941,
+              "outcome": "taken"
+            },
+            {
+              "us": 2708,
+              "outcome": "taken"
+            },
+            {
+              "us": 3004,
+              "outcome": "taken"
+            },
+            {
+              "us": 2042,
+              "outcome": "taken"
+            },
+            {
+              "us": 1927,
+              "outcome": "taken"
+            },
+            {
+              "us": 2012,
+              "outcome": "taken"
+            },
+            {
+              "us": 1025,
+              "outcome": "taken"
+            },
+            {
+              "us": 1720,
+              "outcome": "taken"
+            },
+            {
+              "us": 2889,
+              "outcome": "taken"
+            },
+            {
+              "us": 2860,
+              "outcome": "taken"
+            },
+            {
+              "us": 3129,
+              "outcome": "taken"
+            },
+            {
+              "us": 2208,
+              "outcome": "taken"
+            },
+            {
+              "us": 2542,
+              "outcome": "taken"
+            },
+            {
+              "us": 2375,
+              "outcome": "taken"
+            },
+            {
+              "us": 2166,
+              "outcome": "taken"
+            },
+            {
+              "us": 2190,
+              "outcome": "taken"
+            },
+            {
+              "us": 2090,
+              "outcome": "taken"
+            },
+            {
+              "us": 1203,
+              "outcome": "taken"
+            },
+            {
+              "us": 1033,
+              "outcome": "taken"
+            },
+            {
+              "us": 2260,
+              "outcome": "taken"
+            },
+            {
+              "us": 2520,
+              "outcome": "taken"
+            },
+            {
+              "us": 2441,
+              "outcome": "taken"
+            },
+            {
+              "us": 2450,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 8,
+          "wall_us": 4300
+        },
+        {
+          "requests": [
+            {
+              "us": 889,
+              "outcome": "created"
+            },
+            {
+              "us": 1110,
+              "outcome": "taken"
+            },
+            {
+              "us": 1061,
+              "outcome": "taken"
+            },
+            {
+              "us": 1067,
+              "outcome": "taken"
+            },
+            {
+              "us": 1070,
+              "outcome": "taken"
+            },
+            {
+              "us": 1262,
+              "outcome": "taken"
+            },
+            {
+              "us": 1110,
+              "outcome": "taken"
+            },
+            {
+              "us": 1030,
+              "outcome": "taken"
+            },
+            {
+              "us": 1179,
+              "outcome": "taken"
+            },
+            {
+              "us": 1519,
+              "outcome": "taken"
+            },
+            {
+              "us": 1363,
+              "outcome": "taken"
+            },
+            {
+              "us": 1036,
+              "outcome": "taken"
+            },
+            {
+              "us": 1539,
+              "outcome": "taken"
+            },
+            {
+              "us": 1504,
+              "outcome": "taken"
+            },
+            {
+              "us": 1696,
+              "outcome": "taken"
+            },
+            {
+              "us": 1666,
+              "outcome": "taken"
+            },
+            {
+              "us": 2122,
+              "outcome": "taken"
+            },
+            {
+              "us": 2235,
+              "outcome": "taken"
+            },
+            {
+              "us": 2062,
+              "outcome": "taken"
+            },
+            {
+              "us": 2181,
+              "outcome": "taken"
+            },
+            {
+              "us": 2350,
+              "outcome": "taken"
+            },
+            {
+              "us": 2228,
+              "outcome": "taken"
+            },
+            {
+              "us": 2314,
+              "outcome": "taken"
+            },
+            {
+              "us": 1629,
+              "outcome": "taken"
+            },
+            {
+              "us": 2014,
+              "outcome": "taken"
+            },
+            {
+              "us": 1336,
+              "outcome": "taken"
+            },
+            {
+              "us": 2582,
+              "outcome": "taken"
+            },
+            {
+              "us": 2713,
+              "outcome": "taken"
+            },
+            {
+              "us": 2545,
+              "outcome": "taken"
+            },
+            {
+              "us": 2578,
+              "outcome": "taken"
+            },
+            {
+              "us": 2365,
+              "outcome": "taken"
+            },
+            {
+              "us": 2402,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 9,
+          "wall_us": 3424
+        },
+        {
+          "requests": [
+            {
+              "us": 658,
+              "outcome": "created"
+            },
+            {
+              "us": 1032,
+              "outcome": "taken"
+            },
+            {
+              "us": 1016,
+              "outcome": "taken"
+            },
+            {
+              "us": 1096,
+              "outcome": "taken"
+            },
+            {
+              "us": 835,
+              "outcome": "taken"
+            },
+            {
+              "us": 748,
+              "outcome": "taken"
+            },
+            {
+              "us": 1150,
+              "outcome": "taken"
+            },
+            {
+              "us": 923,
+              "outcome": "taken"
+            },
+            {
+              "us": 1117,
+              "outcome": "taken"
+            },
+            {
+              "us": 1460,
+              "outcome": "taken"
+            },
+            {
+              "us": 1339,
+              "outcome": "taken"
+            },
+            {
+              "us": 1437,
+              "outcome": "taken"
+            },
+            {
+              "us": 1624,
+              "outcome": "taken"
+            },
+            {
+              "us": 1342,
+              "outcome": "taken"
+            },
+            {
+              "us": 1704,
+              "outcome": "taken"
+            },
+            {
+              "us": 1708,
+              "outcome": "taken"
+            },
+            {
+              "us": 2088,
+              "outcome": "taken"
+            },
+            {
+              "us": 1962,
+              "outcome": "taken"
+            },
+            {
+              "us": 1801,
+              "outcome": "taken"
+            },
+            {
+              "us": 2258,
+              "outcome": "taken"
+            },
+            {
+              "us": 2127,
+              "outcome": "taken"
+            },
+            {
+              "us": 2493,
+              "outcome": "taken"
+            },
+            {
+              "us": 2408,
+              "outcome": "taken"
+            },
+            {
+              "us": 2172,
+              "outcome": "taken"
+            },
+            {
+              "us": 2765,
+              "outcome": "taken"
+            },
+            {
+              "us": 2549,
+              "outcome": "taken"
+            },
+            {
+              "us": 2817,
+              "outcome": "taken"
+            },
+            {
+              "us": 1803,
+              "outcome": "taken"
+            },
+            {
+              "us": 1933,
+              "outcome": "taken"
+            },
+            {
+              "us": 2172,
+              "outcome": "taken"
+            },
+            {
+              "us": 2151,
+              "outcome": "taken"
+            },
+            {
+              "us": 2058,
+              "outcome": "taken"
+            }
+          ],
+          "wave": 10,
+          "wall_us": 3683
+        }
+      ],
+      "drain_us": 2059,
+      "concurrency": 32,
+      "attempts": 320,
+      "winners": 10,
+      "expected_conflicts": 310,
+      "p50_us": 1655,
+      "p95_us": 2776,
+      "p99_us": 3374,
+      "local_deliveries": 20
+    }
+  ]
+}

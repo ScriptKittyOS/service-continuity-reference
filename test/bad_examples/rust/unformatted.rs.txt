@@ -1,0 +1,4 @@
+// SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+// SPDX-License-Identifier: Apache-2.0
+// rustfmt must reject this: spacing is wrong on purpose.
+fn main(){let x=1;println!("{}",x);}

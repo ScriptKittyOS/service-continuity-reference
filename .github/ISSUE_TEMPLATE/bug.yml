@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+# SPDX-License-Identifier: Apache-2.0
+name: Bug
+description: Something does not work as documented. Not for security problems, see SECURITY.md.
+body:
+  - type: markdown
+    attributes:
+      value: Do not report security problems here. Follow SECURITY.md.
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or a failing test
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Machine, Elixir/OTP, Rust and PostgreSQL versions

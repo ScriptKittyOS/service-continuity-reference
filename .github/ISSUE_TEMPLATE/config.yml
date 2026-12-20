@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+# SPDX-License-Identifier: Apache-2.0
+# Security reports go to the private address in SECURITY.md, never a public issue.
+blank_issues_enabled: false

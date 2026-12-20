@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+# SPDX-License-Identifier: Apache-2.0
+name: Lab checks
+on: [push, pull_request]
+permissions:
+  contents: read
+# A newer push to the same ref makes the older run pointless.
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The secret scan reads every commit.
+          fetch-depth: 0
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          version-file: .tool-versions
+          version-type: strict
+          install-hex: false
+          install-rebar: false
+      - run: |
+          mix local.hex 2.8.0 --force
+          mix local.rebar --force
+          make setup
+          make check
+          make selftest
+          make restart
+          SC_REVISION="$GITHUB_SHA" SC_MACHINE="$RUNNER_OS" make measure
+          make release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lab-evidence
+          path: artifacts/*.json

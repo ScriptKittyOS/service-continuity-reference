@@ -1,0 +1,7 @@
+# Working agreement for Service Continuity Reference
+
+Read PLAN.md, docs/SLICES.md, the current card, docs/ARCHITECTURE.md and docs/VERIFICATION.md. Do not infer completion from source presence. Take the earliest eligible slice unless the maintainer assigns a different one. Maintain a single active slice per branch. Changes outside that slice require a written reason in the change summary. Record decisions that change invariants in docs/DECISIONS.md.
+
+Use ordinary Elixir/Phoenix modules. Route business writes through Scheduling, delivery through Delivery and summary reads through Reporting. A view must not call an Ecto repo or accept desk identity, process names or arbitrary SQL. Keep fault injection local to tests and operator scripts. No real personal information, commercial components, private dependencies or cloud credentials. Preserve the fixed loopback default, the separate test DB and the secure defaults: HTTPS only, secrets only in .lab, none in source. Never reset shared storage or run destructive drills without explicit scope.
+
+Add a negative test and a recovery test for new failure boundaries. Use make check, make restart, make measure and any scenario-specific commands. Avoid parallel runs against the same test DB. Keep generated output outside source except intentionally reviewed, sanitized evidence. Never silently regenerate dependency locks or mark a card verified without a linked result. If adding cards, update the checker range and phase table deliberately. Leave an honest handoff including failures, skipped runs and the next check.

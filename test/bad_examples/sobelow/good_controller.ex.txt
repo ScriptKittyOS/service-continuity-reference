@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+# SPDX-License-Identifier: Apache-2.0
+# A controller with nothing for Sobelow to report.
+defmodule DemoWeb.PageController do
+  use Phoenix.Controller
+
+  def index(conn, _params), do: text(conn, "ok")
+end

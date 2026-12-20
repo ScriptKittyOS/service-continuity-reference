@@ -1,0 +1,9 @@
+// SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+// SPDX-License-Identifier: Apache-2.0
+// The rust test run must report this one as failed.
+fn main() {}
+
+#[test]
+fn one_is_not_two() {
+    assert_eq!(1, 2);
+}

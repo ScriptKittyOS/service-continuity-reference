@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+# SPDX-License-Identifier: Apache-2.0
+services:
+  db:
+    image: postgres:18-bookworm@sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0
+    # The key must belong to postgres and be mode 0600, but the mounted lab
+    # folder belongs to you. So this wrapper copies what the database needs into
+    # a memory-only folder, fixes owner and mode, then hands over to the image's
+    # own entrypoint. The wrapper also writes the access rules.
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        d=/run/sc
+        for f in postgres.pw sc_north.pw sc_south.pw sc_delivery.pw sc_counts.pw db.crt db.key; do
+          cp "/lab/$$f" "$$d/$$f"
+        done
+        # Only the four app roles may connect, only over TLS, only to the two lab
+        # databases. Everything else, the postgres role included, is rejected
+        # on the network. The postgres role works only on the local socket.
+        cat > "$$d/pg_hba.conf" <<'HBA'
+        local all postgres peer
+        hostssl continuity_dev,continuity_test sc_north,sc_south,sc_delivery,sc_counts 0.0.0.0/0 scram-sha-256
+        hostssl continuity_dev,continuity_test sc_north,sc_south,sc_delivery,sc_counts ::/0 scram-sha-256
+        host all all 0.0.0.0/0 reject
+        host all all ::/0 reject
+        HBA
+        chown -R postgres:postgres "$$d"
+        chmod 600 "$$d"/*
+        exec docker-entrypoint.sh "$$@"
+      - sc-db
+    command:
+      - postgres
+      - -c
+      - ssl=on
+      - -c
+      - ssl_cert_file=/run/sc/db.crt
+      - -c
+      - ssl_key_file=/run/sc/db.key
+      - -c
+      - ssl_min_protocol_version=TLSv1.3
+      - -c
+      - password_encryption=scram-sha-256
+      - -c
+      - hba_file=/run/sc/pg_hba.conf
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/sc/postgres.pw
+      POSTGRES_USER: postgres
+    ports:
+      - "127.0.0.1:${SC_PGPORT:-55488}:5432"
+    volumes:
+      - continuity_pg:/var/lib/postgresql
+      - ./priv/repo:/sql:ro
+      - type: bind
+        source: ${SC_LAB_DIR:-./.lab}
+        target: /lab
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /run/sc:mode=0755
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+volumes:
+  continuity_pg:

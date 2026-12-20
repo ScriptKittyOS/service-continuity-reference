@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+# SPDX-License-Identifier: Apache-2.0
+
+# Sobelow reads this file by itself. Report every finding, whatever its
+# confidence, and exit 1 if there is one. A finding can be skipped only by a
+# `# sobelow_skip` comment on the function, with the reason on the next line.
+[
+  format: "txt",
+  exit: "low",
+  threshold: "low",
+  skip: true
+]

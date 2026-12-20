@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+# SPDX-License-Identifier: Apache-2.0
+# Copied into a throwaway Phoenix-shaped tree by scripts/checks/selftest.sh.
+# Sobelow must report remote code execution (user text run as code).
+defmodule DemoWeb.PageController do
+  use Phoenix.Controller
+
+  def index(conn, %{"code" => code}) do
+    {result, _} = Code.eval_string(code)
+    text(conn, inspect(result))
+  end
+end

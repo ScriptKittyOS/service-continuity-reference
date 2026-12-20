@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+# SPDX-License-Identifier: Apache-2.0
+/_build/
+/deps/
+/priv/bin/
+/artifacts/
+/.env
+/erl_crash.dump
+/rebar3.crashdump
+*.beam
+*.ez
+/.lab*
+/tmp/
+/cover/

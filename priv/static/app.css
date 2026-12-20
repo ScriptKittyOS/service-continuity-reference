@@ -1,0 +1,54 @@
+/* SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+   SPDX-License-Identifier: Apache-2.0 */
+:root{font:16px/1.45 system-ui,sans-serif;color:#192e35;background:#f3f6f6;--teal:#00695e;--rule:#dbe4e3}
+*{box-sizing:border-box}
+body,h1,h2,p,ol{margin:0}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:7px;color:var(--teal);background:none;padding:.45rem .7rem}
+button:hover{background:#e8f4f0}
+button:focus-visible{outline:3px solid #c67b08;outline-offset:3px}
+button:disabled,.phx-click-loading{cursor:wait;opacity:.62}
+.wrap{width:min(1170px,94%);margin:auto}
+header{background:#132f38;color:white}
+.top,.line,.intro,.feedback,.hint,.logo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{min-height:68px;font-size:.87rem;color:#cee4e1}
+.logo{font-size:1.17rem;color:white;font-weight:650;letter-spacing:-.025em}
+i{height:23px;width:25px;border:3px solid #88e4cc;border-right:0;border-left:0;display:grid;place-items:center}
+i:before{content:"";width:65%;height:3px;background:#88e4cc}
+.intro{margin:36px auto 24px}
+small{font-size:.73rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:#476367}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.05em;line-height:1.22;margin-top:5px}
+h2{font-size:1.12rem;letter-spacing:-.025em}
+.report{text-align:right}
+.report div{margin-top:5px}
+.report span{margin:0 4px;color:#678}
+.panels{display:grid;grid-template-columns:2fr 1fr;gap:22px;align-items:start;margin-bottom:40px}
+section,aside{background:white;border:1px solid var(--rule);border-radius:16px;padding:24px}
+nav{display:flex;border-bottom:1px solid var(--rule);margin-bottom:22px;gap:8px}
+nav button{color:#53686f;border-radius:0;font-size:.96rem;border-bottom:3px solid transparent;padding:4px 9px 15px}
+nav [aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+strong{font-size:.86rem;color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.slot{display:flex;flex-direction:column;align-items:flex-start;border:1px solid #cdddda;padding:14px;border-radius:10px}
+time{font-variant-numeric:tabular-nums;font-size:1.31rem;font-weight:660;letter-spacing:-.04em}
+.slot span,li>span,aside p,.empty{font-size:.86rem;color:#526669}
+.slot button{font-size:.87rem;margin-top:12px;width:100%;color:white;background:var(--teal)}
+.slot button:hover{background:#014b44}
+.taken{background:#f1f4f5}
+.taken button,.taken button:hover{background:white;color:#88422c;box-shadow:inset 0 0 0 1px #cedbd9}
+.ticket{font-family:monospace;letter-spacing:.03em}
+.hint{justify-content:flex-start;padding:12px;background:#eef6f5;border-radius:9px;color:#285b58}
+.hint,.feedback{font-size:.87rem;flex-wrap:wrap}
+.feedback{margin-top:16px;min-height:34px}
+aside p{margin:7px 0 16px}
+ol{padding:0;list-style:none}
+li{border-top:1px solid var(--rule);padding:13px 0;font-size:.92rem}
+li .line{flex-wrap:wrap;gap:5px}
+.sent,.pending{padding:3px 7px;font-size:.75rem;border-radius:5px;background:#e2f4ec;color:#116049;font-weight:600}
+.pending{background:#fff1d8;color:#7c4a0b}
+.empty{padding:30px 12px;border:1px dashed #b7cbc6;border-radius:8px;text-align:center}
+[role=alert]{padding:12px;margin-bottom:1rem;background:#fff0da}
+.offline{display:none}
+.phx-error .offline{display:block}
+.phx-error .panels{opacity:.55;pointer-events:none}
+@media(max-width:930px){.panels{grid-template-columns:1fr}}
+@media(max-width:640px){.wrap{width:93%}.top{font-size:.72rem}.intro{align-items:flex-start;flex-direction:column;margin:24px auto 17px}.grid{grid-template-columns:1fr 1fr}.report{text-align:left;font-size:.89rem}.report small{font-size:.67rem}section,aside{padding:14px}nav{gap:2px}nav button{padding:6px 5px;font-size:.82rem}.hint{gap:4px}.slot button{min-height:41px}.logo{font-size:1rem}}

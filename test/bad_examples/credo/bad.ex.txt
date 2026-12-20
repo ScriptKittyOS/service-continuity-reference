@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+# SPDX-License-Identifier: Apache-2.0
+# Copied to a temporary .ex file by scripts/checks/selftest.sh. Credo must reject it.
+defmodule Bad do
+  def run(x) do
+    IO.inspect(x)
+    if x do
+      :a
+    else
+      :a
+    end
+  end
+end

@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+# SPDX-License-Identifier: Apache-2.0
+name: Idea
+description: Propose a change or addition.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem you want solved
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: input
+    id: card
+    attributes:
+      label: Which card in docs/SLICES.md, if any
+  - type: textarea
+    id: limits
+    attributes:
+      label: Check against ROADMAP.md
+      description: Does this touch the "will not do" list? If yes, say why it should.

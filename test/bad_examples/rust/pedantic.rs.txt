@@ -1,0 +1,10 @@
+// SPDX-FileCopyrightText: 2026 Sudo Apt Holdings LLC
+// SPDX-License-Identifier: Apache-2.0
+// Clippy pedantic must reject this: a cast that can cut a number short.
+fn narrow(x: usize) -> u8 {
+    x as u8
+}
+
+fn main() {
+    println!("{}", narrow(300));
+}
