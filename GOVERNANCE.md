@@ -4,7 +4,12 @@ This page says how the project is run today, not how we wish it were run.
 
 ## Current state
 
-There is one maintainer. All roles below are held by that one person. There is no second maintainer, no steering group and no foundation.
+There are two maintainers. There is no steering group and no foundation.
+
+| GitHub account | Roles | Repository rights |
+|---|---|---|
+| `HackTuah` | Maintainer, security contact, owner of releases | Administrator |
+| `minitru` | Maintainer, reviewer | Maintain: merge, manage issues and pull requests, publish releases |
 
 ## Roles
 
@@ -28,10 +33,14 @@ Contributors who have had several changes merged, reviewed others' work well and
 
 ## Continuity of access
 
+What is in place:
+
+- Either maintainer can create and close issues, merge changes and publish a release, so work goes on if one of them is unavailable.
+
 What is NOT in place yet:
 
-- There is no second maintainer. The rule that two people must be able to administer the project and release it is not met.
-- If the one maintainer is unavailable, no other named person can merge, release or reply to security reports.
-- This page does not yet name anyone else who could recover access to the repository, the project mail or the signing keys.
+- Only the administrator can change repository settings or its visibility.
+- Only the first maintainer reads the project mail, security reports included.
+- This page does not yet name anyone else who could recover access to the project mail or the signing keys.
 
-Until a second maintainer is added, treat the project as at risk of stalling. The licence lets anyone fork and continue.
+The licence lets anyone fork and continue.

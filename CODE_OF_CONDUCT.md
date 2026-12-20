@@ -24,7 +24,7 @@ This applies to issues, pull requests, reviews, email and any space where someon
 
 ## Report
 
-Write to **dev@scriptkittyos.com**. Say what happened, where, and who was involved. Reports are kept private. Today one maintainer reads all project mail, see [GOVERNANCE.md](GOVERNANCE.md). If your report is about that maintainer, use the abuse report of the site that hosts this repository instead.
+Write to **dev@scriptkittyos.com**. Say what happened, where, and who was involved. Reports are kept private. Today the first maintainer reads all project mail, see [GOVERNANCE.md](GOVERNANCE.md). If your report is about that maintainer, use the abuse report of the site that hosts this repository instead.
 
 ## What happens next
 

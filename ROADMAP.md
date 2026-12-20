@@ -19,7 +19,7 @@ Cards 00 to 09 are verified (see [docs/VERIFICATION.md](docs/VERIFICATION.md)). 
 
 A card starts only when the cards it needs are verified. A failed invariant reopens earlier work.
 
-Also wanted, not tied to a card: a second maintainer (see [GOVERNANCE.md](GOVERNANCE.md)) and independent review.
+Also wanted, not tied to a card: independent review, and significant contributions from more than one person (see [GOVERNANCE.md](GOVERNANCE.md)).
 
 ## Will not do
 
