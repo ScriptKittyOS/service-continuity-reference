@@ -52,6 +52,46 @@ Each row is a failure the lab causes on purpose, and the check that proves the r
 
 These are checks on one machine. They are not a production trial, a security assessment or a speed comparison. The [experiment protocol](docs/EXPERIMENTS.md) lists what is measured, and what waits for later cards.
 
+## How it fits together
+
+A request travels from the browser to the database. Events then flow back to the page.
+
+```mermaid
+flowchart LR
+  B["Browser"] -->|"HTTPS, 127.0.0.1 only"| P["Phoenix LiveView page"]
+  P -->|"events"| S["Booking code: Scheduling"]
+  S -->|"TLS 1.3, one role per desk"| D[("PostgreSQL 18")]
+  D --- R["Row-level security per desk"]
+  D --- T["Trigger writes the event to the outbox"]
+  W["Delivery pipeline: Clock and Consumer"] -->|"reads events, role sc_delivery"| D
+  W -->|"writes inbox rows"| D
+  P -->|"occupied slots"| C["Capacity owner"]
+  C <-->|"Port: 2 bytes out, 1 byte back"| H["Rust helper"]
+  C -.->|"answer is only a hint"| P
+  S -->|"broadcast after commit"| U["Phoenix PubSub"]
+  W -->|"broadcast when inbox rows are added"| U
+  U -->|"push update"| P
+```
+
+The supervision tree shows what restarts what. The root supervisor uses `one_for_one`, so one failed child restarts alone. The children start in this order.
+
+```mermaid
+flowchart TD
+  SUP["ServiceContinuity.Supervisor: one_for_one"]
+  SUP --> A1["1. ServiceContinuity.DeskRepo"]
+  SUP --> A2["2. ServiceContinuity.CountsRepo"]
+  SUP --> A3["3. ServiceContinuity.DeliveryRepo"]
+  SUP --> A4["4. Phoenix.PubSub: ServiceContinuity.PubSub"]
+  SUP --> A5["5. ServiceContinuity.Capacity"]
+  SUP --> A6["6. ServiceContinuity.SouthRepo: tests only"]
+  SUP --> A7["7. ServiceContinuity.Delivery.Pipeline: not in tests"]
+  SUP --> A8["8. ServiceContinuityWeb.Endpoint"]
+  A7 -->|"one_for_all"| A7a["ServiceContinuity.Delivery.Clock"]
+  A7 -->|"one_for_all"| A7b["ServiceContinuity.Delivery.Consumer"]
+```
+
+For more detail, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Status
 
 **Pre-release.** There is no published release yet.
