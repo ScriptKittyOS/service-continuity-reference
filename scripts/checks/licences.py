@@ -18,7 +18,7 @@ SOURCE_SUFFIXES = {
     ".yml", ".yaml", ".toml", ".html", ".txt",
 }
 SOURCE_NAMES = {
-    "Makefile", ".formatter.exs", ".gitignore",
+    "Makefile", "Dockerfile", ".formatter.exs", ".gitignore",
     ".gitattributes", ".dockerignore", ".sobelow-conf",
 }
 

@@ -7,6 +7,7 @@ If a release fixes a vulnerability that has a CVE, the notes for that release na
 ## [Unreleased]
 
 ### Added
+- `.oss-scanner/`: the build, threat model and report guidelines for Anthropic's OSS Scanner. The image builds offline-ready and runs all tests with no network.
 - Architecture and supervision diagrams in the README.
 - A narrated showcase video, made from one measured run: `scripts/showcase.exs` runs the scenario and `scripts/showcase/` records and assembles it.
 - `make narration` and `scripts/narrate_video.py` add spoken narration (Piper, LJ Speech voice, public domain) and bottom subtitles to the demonstration video.
