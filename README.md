@@ -38,9 +38,9 @@ The lab tests one question: can a small agency team keep an appointment desk usa
 
 ## Watch it
 
-[![The showcase video: 500 clients, a crashed helper and a database outage, measured](docs/media/demo-showcase.png)](docs/media/demo-showcase.mp4)
+https://github.com/user-attachments/assets/244e16b3-8e87-4210-b9eb-96ed3c68f28c
 
-**[Watch the 2½-minute showcase](docs/media/demo-showcase.mp4)**. 500 simulated clients race for 8 booking windows while the Rust helper is killed, one client is killed, and the database is switched off. Every number on screen comes from that run: 0 double bookings, 0 lost events, 0 bookings written while the database was down. The clients are simulated: each is its own lightweight BEAM process running the same booking code as the page. [How it is made](scripts/showcase/README.md).
+**The 2½-minute showcase.** 500 simulated clients race for 8 booking windows while the Rust helper is killed, one client is killed, and the database is switched off. Every number on screen comes from that run: 0 double bookings, 0 lost events, 0 bookings written while the database was down. The clients are simulated: each is its own lightweight BEAM process running the same booking code as the page. [How it is made](scripts/showcase/README.md). [Full-quality file](docs/media/demo-showcase.mp4).
 
 ## What it shows
 
