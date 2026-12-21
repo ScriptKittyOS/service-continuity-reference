@@ -8,6 +8,7 @@ If a release fixes a vulnerability that has a CVE, the notes for that release na
 
 ### Added
 - Architecture and supervision diagrams in the README.
+- `make video` records a short demonstration of booking, refusal, cancellation, delivery and recovery.
 - Licence lines, a security policy and contact addresses.
 - Every build input has a fixed version: Erlang, Elixir, Rust, the database image and the hosted actions. A check fails when one does not.
 - The application refuses to start on an Erlang release with a known certificate flaw (CVE-2026-42789).

@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
-.PHONY: help tools setup lab db native test check selftest demo restart measure browser stop release repeat
+.PHONY: help tools setup lab db native test check selftest demo restart measure browser video stop release repeat
 help:
-	@echo "make tools | setup | demo | check | selftest | restart | measure | browser | release | repeat | stop"
+	@echo "make tools | setup | demo | check | selftest | restart | measure | browser | video | release | repeat | stop"
 tools:
 	scripts/install_build_tools.sh
 setup: lab db native
@@ -42,6 +42,8 @@ measure: native
 	MIX_ENV=test mix run scripts/lab.exs measure
 browser:
 	python3 scripts/browser_smoke.py
+video:
+	python3 scripts/demo_video.py
 stop:
 	docker compose stop db
 release: native
