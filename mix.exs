@@ -12,7 +12,7 @@ defmodule ServiceContinuity.MixProject do
       elixirc_paths: if(Mix.env() == :test, do: ["lib", "test/support"], else: ["lib"]),
       test_coverage: [summary: [threshold: 90]],
       deps: deps(),
-      releases: [service_continuity: [steps: [:assemble, &copy_otp_version/1]]]
+      releases: [service_continuity: [steps: [:assemble, &copy_otp_version/1, &drop_cookie/1]]]
     ]
   end
 
@@ -22,6 +22,13 @@ defmodule ServiceContinuity.MixProject do
     target = Path.join(release.path, path)
     File.mkdir_p!(Path.dirname(target))
     File.cp!(Path.join(:code.root_dir(), path), target)
+    release
+  end
+
+  # The start script makes a fresh cookie each time (rel/env.sh.eex), so the
+  # release holds no stored secret and two builds of the same source match.
+  defp drop_cookie(release) do
+    File.rm!(Path.join([release.path, "releases", "COOKIE"]))
     release
   end
 

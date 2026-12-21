@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
-.PHONY: help setup lab db native test check selftest demo restart measure browser stop release
+.PHONY: help setup lab db native test check selftest demo restart measure browser stop release repeat
 help:
-	@echo "make setup | demo | check | selftest | restart | measure | browser | release | stop"
+	@echo "make setup | demo | check | selftest | restart | measure | browser | release | repeat | stop"
 setup: lab db native
 	mix deps.get --check-locked
 	mix compile --warnings-as-errors
@@ -44,3 +44,6 @@ stop:
 	docker compose stop db
 release: native
 	scripts/release_check.sh
+# Builds the release twice from clean copies and compares every file.
+repeat:
+	scripts/repeat_build.sh

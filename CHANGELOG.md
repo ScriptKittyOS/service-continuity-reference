@@ -15,6 +15,8 @@ If a release fixes a vulnerability that has a CVE, the notes for that release na
 - Property tests for booking, cancelling and retrying, and a test coverage floor of 90 percent.
 - A release build that runs on the local machine only.
 - Contribution guide, code of conduct, governance, roadmap and standards.
+- `make repeat` builds the release twice from clean copies and checks that every file is identical. It runs on every pull request.
+- The OpenSSF Best Practices badge in the README. The passing badge was earned on 21 December 2026.
 
 ### Changed
 - Rewrote the README as a front page: what the lab shows, its status, security and who does what. Setup is unchanged.
@@ -24,9 +26,11 @@ If a release fixes a vulnerability that has a CVE, the notes for that release na
 - The page is served over HTTPS only. The database accepts encrypted connections only, and the application checks its certificate.
 - Passwords and certificates are made at setup. None is in the source any more. Run `make setup` again on an existing checkout.
 - Stricter browser security headers on every answer.
+- The release stores no cookie file. Distribution is off, and the start script makes a fresh cookie each time. The release is compiled with the `deterministic` option, so it holds no build paths.
 
 ### Fixed
 - Formatting of `mix.exs` after the rename.
+- Setup failed, without saying why, when the lab folder path was longer than about 255 characters. A test now covers it.
 
 ## [0.1.0] - 2026-12-19, imported prototype
 

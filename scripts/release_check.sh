@@ -26,8 +26,12 @@ stop() {
 trap stop EXIT
 
 [ -f "$SC_LAB_DIR/ca.pem" ] || fail "no lab certificates; run make setup first"
+# No absolute build paths in the compiled code, so the build repeats exactly.
+export ERL_COMPILER_OPTIONS="${ERL_COMPILER_OPTIONS:-deterministic}"
 MIX_ENV=prod mix release --overwrite >/dev/null
 pass "release builds"
+[ ! -e "$rel/releases/COOKIE" ] || fail "the release stores a cookie"
+pass "no stored cookie"
 
 # Run in the foreground in the background of this script, so $! is the real pid.
 SC_PORT="$port" "$rel/bin/service_continuity" start >"$log" 2>&1 &
