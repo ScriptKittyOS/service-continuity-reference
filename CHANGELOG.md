@@ -17,6 +17,7 @@ If a release fixes a vulnerability that has a CVE, the notes for that release na
 - Contribution guide, code of conduct, governance, roadmap and standards.
 
 ### Changed
+- Rewrote the README as a front page: what the lab shows, its status, security and who does what. Setup is unchanged.
 - Renamed the project to Service Continuity Reference. Database roles, databases and environment variables changed with it.
 - Licensed as Apache-2.0.
 - Retook the two screenshots under the new name.
