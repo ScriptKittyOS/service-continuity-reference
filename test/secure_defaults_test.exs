@@ -14,8 +14,11 @@ defmodule ServiceContinuity.SecureDefaultsTest do
   @lab_dir System.get_env("SC_LAB_DIR") || Path.join(File.cwd!(), ".lab")
   @setup_script Path.expand("../scripts/lab_setup.sh", __DIR__)
 
-  # Asks for the live connection the way a page on `origin` would.
-  defp live_status(origin) do
+  # Asks for the live connection the way a page on `origin` would, with `host`
+  # as the address the browser believes it is talking to.
+  defp live_status(origin, host \\ nil) do
+    host = host || "localhost:#{port()}"
+
     opts = [
       :binary,
       active: false,
@@ -28,7 +31,7 @@ defmodule ServiceContinuity.SecureDefaultsTest do
 
     :ok =
       :ssl.send(socket, [
-        "GET /live/websocket?vsn=2.0.0 HTTP/1.1\r\nhost: localhost:#{port()}\r\n",
+        "GET /live/websocket?vsn=2.0.0 HTTP/1.1\r\nhost: #{host}\r\n",
         "origin: #{origin}\r\nconnection: upgrade\r\nupgrade: websocket\r\n",
         "sec-websocket-version: 13\r\nsec-websocket-key: #{Base.encode64(:crypto.strong_rand_bytes(16))}\r\n\r\n"
       ])
@@ -263,7 +266,15 @@ defmodule ServiceContinuity.SecureDefaultsTest do
 
     test "a live connection from another site is refused" do
       assert live_status("https://localhost:#{port()}") == 101
+      assert live_status("https://127.0.0.1:#{port()}", "127.0.0.1:#{port()}") == 101
       assert live_status("https://other.example") == 403
+    end
+
+    # Regression (security review, F1): with check_origin: :conn, a page whose
+    # name points at 127.0.0.1 (DNS rebinding) matched its own Host header.
+    test "a live connection from a rebound name is refused" do
+      evil = "evil.example:#{port()}"
+      assert live_status("https://#{evil}", evil) == 403
     end
 
     test "session cookie is Secure, HttpOnly and SameSite=Strict" do
@@ -356,6 +367,19 @@ defmodule ServiceContinuity.SecureDefaultsTest do
       assert status == 0, out
       assert File.exists?(Path.join(dir, "ca.pem"))
       refute File.exists?(Path.join(dir, "ca.key"))
+    end
+
+    # Security review, F3: a hard kill can leave the signing folder, with the CA key.
+    test "a folder left by an interrupted run is refused, and the message says what to delete",
+         %{tmp_dir: tmp} do
+      dir = Path.join(tmp, "lab")
+      File.mkdir_p!(Path.join(dir, ".build.abc123"))
+      {out, status} = run_setup(dir)
+      assert status != 0
+      # Not "interrupted": ExUnit puts the test's name, and so that word, in the path.
+      assert out =~ "may still hold the CA private key"
+      assert out =~ ".build.abc123"
+      assert File.dir?(Path.join(dir, ".build.abc123"))
     end
 
     test "a half-written folder is refused and left untouched", %{tmp_dir: tmp} do

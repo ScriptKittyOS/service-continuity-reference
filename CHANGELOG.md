@@ -17,6 +17,8 @@ If a release fixes a vulnerability that has a CVE, the notes for that release na
 - Contribution guide, code of conduct, governance, roadmap and standards.
 - `make repeat` builds the release twice from clean copies and checks that every file is identical. It runs on every pull request.
 - The OpenSSF Best Practices badge in the README. The passing badge was earned on 21 December 2026.
+- A written security review of the whole code base, in `docs/SECURITY_REVIEW.md`.
+- `make tools` installs Hex and rebar3 at fixed versions, each checked against a SHA-512. The pin check fails on a tool fetched without one.
 
 ### Changed
 - Rewrote the README as a front page: what the lab shows, its status, security and who does what. Setup is unchanged.
@@ -29,6 +31,10 @@ If a release fixes a vulnerability that has a CVE, the notes for that release na
 - The release stores no cookie file. Distribution is off, and the start script makes a fresh cookie each time. The release is compiled with the `deterministic` option, so it holds no build paths.
 
 ### Fixed
+- The live connection accepts only pages on `localhost` and `127.0.0.1`, not any address the browser asked for.
+- The release writes no crash dump, which would hold the lab passwords.
+- The database container makes its copies of the secrets private from the start.
+- Setup names a folder left by an interrupted run and says it may hold the CA key.
 - Formatting of `mix.exs` after the rename.
 - Setup failed, without saying why, when the lab folder path was longer than about 255 characters. A test now covers it.
 

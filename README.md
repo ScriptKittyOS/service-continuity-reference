@@ -78,8 +78,7 @@ PostgreSQL runs in Compose. Elixir and Rust run on the host. The browser scripts
 
 ```sh
 cd service-continuity-reference
-mix local.hex --force
-mix local.rebar --force
+make tools
 make setup
 make check
 make demo
