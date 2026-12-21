@@ -156,6 +156,10 @@ pin_case lock-git 'mix.lock:[0-9]+: entry is not a :hex package with inner and o
 pin_case lock-garbage 'mix.lock:[0-9]+: entry is not a :hex package with inner and outer checksums$' \
   "sed -i '\$i\\  garbage line' mix.lock"
 pin_case lock-empty 'mix.lock:1: no packages found' "printf '%%{\n}\n' >mix.lock"
+pin_case tool-unpinned 'check.yml:[0-9]+: build tool fetched without --sha512: mix local.rebar --force$' \
+  "sed -i 's/^\( *\)make tools$/\1mix local.rebar --force/' $WF"
+pin_case tool-short-sum 'scripts/t.sh:2: build tool fetched without --sha512: mix archive.install https://x.invalid/hex.ez --sha512 abc --force$' \
+  "mkdir -p scripts && printf '#!/bin/sh\nmix archive.install https://x.invalid/hex.ez --sha512 abc --force\n' >scripts/t.sh"
 pin_case no-workflows 'workflows:1: no workflows found' "rm -r .github/workflows"
 pin_case no-images ':1: no images found' "rm compose.yaml"
 

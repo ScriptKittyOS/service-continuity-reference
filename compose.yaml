@@ -12,9 +12,14 @@ services:
       - -ec
       - |
         d=/run/sc
-        for f in postgres.pw sc_north.pw sc_south.pw sc_delivery.pw sc_counts.pw db.crt db.key; do
-          cp "/lab/$$f" "$$d/$$f"
-        done
+        # Copies are private from the moment they exist, not only after chmod.
+        # The umask stays inside the brackets: the image's entrypoint needs its own.
+        (
+          umask 077
+          for f in postgres.pw sc_north.pw sc_south.pw sc_delivery.pw sc_counts.pw db.crt db.key; do
+            cp "/lab/$$f" "$$d/$$f"
+          done
+        )
         # Only the four app roles may connect, only over TLS, only to the two lab
         # databases. Everything else, the postgres role included, is rejected
         # on the network. The postgres role works only on the local socket.

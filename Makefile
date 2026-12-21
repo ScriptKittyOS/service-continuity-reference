@@ -2,9 +2,11 @@
 # SPDX-License-Identifier: Apache-2.0
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
-.PHONY: help setup lab db native test check selftest demo restart measure browser stop release repeat
+.PHONY: help tools setup lab db native test check selftest demo restart measure browser stop release repeat
 help:
-	@echo "make setup | demo | check | selftest | restart | measure | browser | release | repeat | stop"
+	@echo "make tools | setup | demo | check | selftest | restart | measure | browser | release | repeat | stop"
+tools:
+	scripts/install_build_tools.sh
 setup: lab db native
 	mix deps.get --check-locked
 	mix compile --warnings-as-errors

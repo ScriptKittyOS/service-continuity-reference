@@ -130,6 +130,29 @@ def check_lock(root, problems):
         problems.append((lock, 1, "no packages found; a check that saw nothing cannot pass"))
 
 
+# A Mix build tool fetched from the network must carry its own checksum.
+FETCH = re.compile(r"mix\s+(local\.hex|local\.rebar|archive\.install)\b")
+SHA512 = re.compile(r"--sha512\s+[0-9a-f]{128}\b")
+
+
+def check_build_tools(root, problems):
+    paths = sorted((root / ".github").rglob("*.y*ml")) if (root / ".github").is_dir() else []
+    paths += sorted((root / "scripts").glob("*.sh")) if (root / "scripts").is_dir() else []
+    paths += [p for p in (root / "Makefile", root / "README.md") if p.is_file()]
+    for path in paths:
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for i, text in enumerate(lines):
+            if not FETCH.search(text) or text.lstrip().startswith("#"):
+                continue
+            # The command may continue over lines ending in a backslash.
+            command, j = text, i
+            while command.rstrip().endswith("\\") and j + 1 < len(lines):
+                j += 1
+                command = command.rstrip()[:-1] + " " + lines[j]
+            if not SHA512.search(command):
+                problems.append((path, i + 1, f"build tool fetched without --sha512: {text.strip()}"))
+
+
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     problems = []
@@ -137,6 +160,7 @@ def main():
     images = check_images(root, problems)
     check_toolchain(root, problems)
     check_lock(root, problems)
+    check_build_tools(root, problems)
     if not workflows:
         problems.append((root / ".github/workflows", 1, "no workflows found; a check that saw nothing cannot pass"))
     if not images:

@@ -81,8 +81,10 @@ config :service_continuity, ServiceContinuityWeb.Endpoint,
     certfile: lab_path.("page.crt"),
     keyfile: lab_path.("page.key")
   ],
-  # A live connection must come from a page with exactly this address.
-  check_origin: :conn,
+  # A live connection must come from a page on one of these two host names.
+  # Not :conn, which trusts whatever host the browser asked for (DNS rebinding).
+  # Written without a port so the list stays literal, which Sobelow can check.
+  check_origin: ["//localhost", "//127.0.0.1"],
   secret_key_base: lab_file.("secret_key_base")
 
 # Phoenix only looks at this key when it is absent, so set it only where the

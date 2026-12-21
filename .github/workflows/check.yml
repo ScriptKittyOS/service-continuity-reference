@@ -29,8 +29,7 @@ jobs:
           install-hex: false
           install-rebar: false
       - run: |
-          mix local.hex 2.8.0 --force
-          mix local.rebar --force
+          make tools
           make setup
           make check
           make selftest

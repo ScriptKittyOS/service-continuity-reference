@@ -35,6 +35,9 @@ done
 for f in "$lab"/* "$lab"/.[!.]*; do
   [ -e "$f" ] || continue
   name="$(basename "$f")"
+  case "$name" in
+    .build.*) die "a previous setup was interrupted: '$f' may still hold the CA private key. Delete it (rm -rf '$f'), then run setup again." ;;
+  esac
   case " ${all[*]} " in *" $name "*) ;; *) die "unexpected item '$name' in $lab. Move it away or pick another SC_LAB_DIR." ;; esac
 done
 

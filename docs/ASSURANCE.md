@@ -76,7 +76,7 @@ The Rust helper runs as the same user. The boundary protects against a crash, no
 - OSV and Hex know published problems in packages. They do not cover the Erlang runtime, Elixir or the database image. Those are followed by hand.
 - The Erlang version is an exception with a known open flaw. CVE-2026-133565 has no fix in any OTP 28 release. It needs a packet size setting of 4294967293 or more, and this application does not set one.
 - Coverage counts lines, not branches.
-- No outside person has reviewed this page or the code. Card 15 is for that review.
+- No outside person has reviewed this page or the code. Card 15 is for that review. The project's own review is in [SECURITY_REVIEW.md](SECURITY_REVIEW.md).
 - The certificate authority is made by the same script that uses it. It protects one lab on one machine and proves nothing to anyone else.
 - The whole `.lab/` folder is visible to the administrator inside the database container while it starts. The database itself runs as another user and cannot read the page's key there.
 
