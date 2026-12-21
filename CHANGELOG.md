@@ -8,6 +8,9 @@ If a release fixes a vulnerability that has a CVE, the notes for that release na
 
 ### Added
 - Architecture and supervision diagrams in the README.
+- A narrated showcase video, made from one measured run: `scripts/showcase.exs` runs the scenario and `scripts/showcase/` records and assembles it.
+- `make narration` and `scripts/narrate_video.py` add spoken narration (Piper, LJ Speech voice, public domain) and bottom subtitles to the demonstration video.
+- `make video` records a short demonstration of booking, refusal, cancellation, delivery and recovery.
 - Licence lines, a security policy and contact addresses.
 - Every build input has a fixed version: Erlang, Elixir, Rust, the database image and the hosted actions. A check fails when one does not.
 - The application refuses to start on an Erlang release with a known certificate flaw (CVE-2026-42789).

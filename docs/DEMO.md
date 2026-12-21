@@ -27,6 +27,10 @@ alias ServiceContinuity.Delivery
 
 The manual exercise is a controlled pause. The automated test separately forces a consumer crash. A full in-memory session reset may require reloading the browser after an application restart, because the page process starts again from an empty state.
 
+## Narrated video
+
+`make video` can add a spoken track and bottom subtitles. The order is: first `PIPER_VOICE=<voice.onnx> make narration` (or `python3 scripts/narrate_video.py voices <folder>`) makes one clip per step and a `durations.json`; then `NARRATION_DIR=<folder> VIDEO_DIR=<video_dir> make video` records the browser, keeping each subtitle up for its clip plus a short gap, and writes `timeline.json`; then `FFMPEG=<ffmpeg> python3 scripts/narrate_video.py mux <video_dir> <folder>` places the clips on the timeline and writes `demo.mp4` (H.264 and AAC). The tools are Piper (`piper-tts`) for speech and ffmpeg for the join. The voice is `en_US-ljspeech-high` from `rhasspy/piper-voices`, trained on the LJ Speech dataset, which its model card lists as public domain. The text of every step is the `NARRATION` list in `scripts/demo_video.py`.
+
 ## Honest conclusion
 
 State exactly what passed and which control enforced it. Uniqueness came from PostgreSQL. OTP restored a worker. Phoenix refreshed observers. The Rust process could fail independently. The test has no real recipient, proof of real-world execution, credential provider, accredited environment, cluster failover or comparison stack.

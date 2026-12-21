@@ -12,3 +12,4 @@
 /.lab*
 /tmp/
 /cover/
+__pycache__/

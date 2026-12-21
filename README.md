@@ -36,6 +36,12 @@ The lab tests one question: can a small agency team keep an appointment desk usa
 </tr>
 </table>
 
+## Watch it
+
+[![The showcase video: 500 clients, a crashed helper and a database outage, measured](docs/media/demo-showcase.png)](docs/media/demo-showcase.mp4)
+
+**[Watch the 2½-minute showcase](docs/media/demo-showcase.mp4)**. 500 simulated clients race for 8 booking windows while the Rust helper is killed, one client is killed, and the database is switched off. Every number on screen comes from that run: 0 double bookings, 0 lost events, 0 bookings written while the database was down. The clients are simulated: each is its own lightweight BEAM process running the same booking code as the page. [How it is made](scripts/showcase/README.md).
+
 ## What it shows
 
 Each row is a failure the lab causes on purpose, and the check that proves the result. Run them yourself with the commands under [Check it yourself](#check-it-yourself).

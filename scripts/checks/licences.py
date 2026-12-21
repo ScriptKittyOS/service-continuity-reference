@@ -23,7 +23,7 @@ SOURCE_NAMES = {
 }
 
 # Kinds that cannot carry a comment header, or are licence text or recorded output.
-EXEMPT_SUFFIXES = {".md", ".png", ".json", ".lock", ".sha256"}
+EXEMPT_SUFFIXES = {".md", ".png", ".mp4", ".json", ".lock", ".sha256"}
 # .tool-versions is read by version managers that may not accept comments.
 EXEMPT_NAMES = {"LICENSE", "NOTICE", ".tool-versions"}
 EXEMPT_DIRS = ("docs/evidence/",)

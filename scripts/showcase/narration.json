@@ -1,0 +1,107 @@
+{
+  "SPDX-FileCopyrightText": "2026 Sudo Apt Holdings LLC",
+  "SPDX-License-Identifier": "Apache-2.0",
+  "version": 1,
+  "scenes": [
+    {
+      "key": "hook",
+      "phase": "race",
+      "layout": "stage",
+      "offset_s": 4,
+      "text": "What happens to a booking system when 500 clients fight over 8 windows, and parts of it start to die? This is a real run, with real measurements.",
+      "speech": "What happens to a booking system when five hundred clients fight over eight windows, and parts of it start to die? This is a real run, with real measurements."
+    },
+    {
+      "key": "title",
+      "phase": null,
+      "layout": "card",
+      "card": "title",
+      "text": "This is a booking service built with Elixir and Phoenix, running on the BEAM. We will break it on purpose, and watch what it does.",
+      "speech": "This is a booking service built with Elixir and Phoenix, running on the BEAM. We will break it on purpose, and watch what it does."
+    },
+    {
+      "key": "sessions",
+      "phase": "warmup",
+      "layout": "stage",
+      "pre_s": 3,
+      "text": "500 simulated clients arrive, each its own lightweight BEAM process, running the same booking code as the page. Each one averages 77.4 kilobytes.",
+      "speech": "Five hundred simulated clients arrive, each its own lightweight BEAM process, running the same booking code as the page. Each one averages seventy-seven point four kilobytes."
+    },
+    {
+      "key": "race",
+      "phase": "race",
+      "layout": "split",
+      "text": "Now they race for the same 8 windows. The database allows one winner per window. 239 bookings were made, and 21,975 attempts were refused because the window was taken.",
+      "speech": "Now they race for the same eight windows. The database allows one winner per window. Two hundred and thirty-nine bookings were made, and twenty-one thousand nine hundred and seventy-five attempts were refused because the window was taken."
+    },
+    {
+      "key": "helper",
+      "phase": "crash_helper",
+      "layout": "stage",
+      "text": "We kill the Rust helper with a hard kill. It is back in 1.53 s, most of that a retry delay we chose. Then we kill the process that owns it, and a supervisor restarts that in 11 ms. Bookings never stop.",
+      "speech": "We kill the Rust helper with a hard kill. It is back in one point five three seconds, most of that a retry delay we chose. Then we kill the process that owns it, and a supervisor restarts that in eleven milliseconds. Bookings never stop."
+    },
+    {
+      "key": "one",
+      "phase": "crash_one",
+      "layout": "stage",
+      "text": "Now we kill one client. Its supervisor replaces it in 11 ms. The other 499 carry on untouched.",
+      "speech": "Now we kill one client. Its supervisor replaces it in eleven milliseconds. The other four hundred and ninety-nine carry on untouched."
+    },
+    {
+      "key": "outage",
+      "phase": "db_outage",
+      "layout": "split",
+      "text": "Now we switch the database off for 12 seconds. The app does not pretend. It refuses what it cannot keep, 1,495 attempts in all, and makes 0 bookings while the database is down. No supervisor had to restart anything.",
+      "speech": "Now we switch the database off for twelve seconds. The app does not pretend. It refuses what it cannot keep, one thousand four hundred and ninety-five attempts in all, and makes zero bookings while the database is down. No supervisor had to restart anything."
+    },
+    {
+      "key": "recovery",
+      "phase": "db_outage",
+      "layout": "stage",
+      "offset_s": 13,
+      "text": "We switch it back on. The first booking goes through 1.93 s later. Then the load stops, confirmations drain, and the database is checked row by row.",
+      "speech": "We switch it back on. The first booking goes through one point nine three seconds later. Then the load stops, confirmations drain, and the database is checked row by row."
+    },
+    {
+      "key": "why_process",
+      "phase": null,
+      "layout": "card",
+      "card": "why_process",
+      "text": "Why the BEAM, first. Processes are tiny. Here a client process averaged 77.4 kilobytes, so every client can have its own, and a failure stays inside it.",
+      "speech": "Why the BEAM, first. Processes are tiny. Here a client process averaged seventy-seven point four kilobytes, so every client can have its own, and a failure stays inside it."
+    },
+    {
+      "key": "why_supervisor",
+      "phase": null,
+      "layout": "card",
+      "card": "why_supervisor",
+      "text": "Second, supervisors. With the one-for-one strategy, a crashed part is restarted alone. Nothing else is touched.",
+      "speech": "Second, supervisors. With the one-for-one strategy, a crashed part is restarted alone. Nothing else is touched."
+    },
+    {
+      "key": "why_database",
+      "phase": null,
+      "layout": "card",
+      "card": "why_database",
+      "text": "Third, the database decides. A constraint allows one booking per window, and the outbox records every event. That gives 0 double bookings, and 0 lost events.",
+      "speech": "Third, the database decides. A constraint allows one booking per window, and the outbox records every event. That gives zero double bookings, and zero lost events."
+    },
+    {
+      "key": "why_refusal",
+      "phase": null,
+      "layout": "card",
+      "card": "why_refusal",
+      "text": "Last, honesty under failure. When the database is down, the service says so, and writes nothing wrong.",
+      "speech": "Last, honesty under failure. When the database is down, the service says so, and writes nothing wrong."
+    },
+    {
+      "key": "closing",
+      "phase": null,
+      "layout": "card",
+      "card": "closing",
+      "text": "In 72 seconds, 27,750 booking attempts. 0 double bookings. 0 lost events. 0 bookings made while the database was down. Simulated clients, real database, real kills.",
+      "speech": "In seventy-two seconds, twenty-seven thousand seven hundred and fifty booking attempts. Zero double bookings. Zero lost events. Zero bookings made while the database was down. Simulated clients, real database, real kills."
+    }
+  ]
+}
