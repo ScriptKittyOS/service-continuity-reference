@@ -10,6 +10,7 @@ a helper program is killed, the whole runtime restarts. You watch what the syste
 <br>
 
 [![Lab checks](https://github.com/ScriptKittyOS/service-continuity-reference/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/ScriptKittyOS/service-continuity-reference/actions/workflows/check.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18453/badge)](https://www.bestpractices.dev/projects/18453)
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-2ea043?style=flat-square)](LICENSE)
 [![Status](https://img.shields.io/badge/status-pre--release-d29922?style=flat-square)](#status)
 
@@ -139,6 +140,7 @@ This path has not been tested yet. The Docker path is the tested one.
 | `make restart` | Two separate runtime launches, with a pending event across the boundary |
 | `make measure` | 30 waves of competing bookings, with the raw JSON in `artifacts/` |
 | `make release` | Builds the release, starts it and checks that only HTTPS on this machine answers |
+| `make repeat` | Builds the release twice from clean copies and shows that every file is identical |
 | `scripts/lab_renew_check.sh` | New passwords and certificates reach the running database, and the old ones stop working. Needs `psql` |
 | `make browser` | Optional desktop and phone-width Playwright test against the running dev server. Needs a free document window, and leaves one cancelled made-up ticket |
 

@@ -346,6 +346,18 @@ defmodule ServiceContinuity.SecureDefaultsTest do
       end
     end
 
+    # Regression: OpenSSL's -CAcreateserial failed with "File name too long"
+    # once the folder path passed about 255 characters, and the error was hidden.
+    test "works in a folder whose path is longer than 255 characters", %{tmp_dir: tmp} do
+      dir = Path.join([tmp | List.duplicate(String.duplicate("d", 60), 5)] ++ ["lab"])
+      assert byte_size(dir) > 255
+
+      {out, status} = run_setup(dir)
+      assert status == 0, out
+      assert File.exists?(Path.join(dir, "ca.pem"))
+      refute File.exists?(Path.join(dir, "ca.key"))
+    end
+
     test "a half-written folder is refused and left untouched", %{tmp_dir: tmp} do
       dir = Path.join(tmp, "lab")
       {_, 0} = run_setup(dir)
