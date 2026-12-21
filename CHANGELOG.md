@@ -8,6 +8,7 @@ If a release fixes a vulnerability that has a CVE, the notes for that release na
 
 ### Added
 - Architecture and supervision diagrams in the README.
+- `make narration` and `scripts/narrate_video.py` add spoken narration (Piper, LJ Speech voice, public domain) and bottom subtitles to the demonstration video.
 - `make video` records a short demonstration of booking, refusal, cancellation, delivery and recovery.
 - Licence lines, a security policy and contact addresses.
 - Every build input has a fixed version: Erlang, Elixir, Rust, the database image and the hosted actions. A check fails when one does not.

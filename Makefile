@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
-.PHONY: help tools setup lab db native test check selftest demo restart measure browser video stop release repeat
+.PHONY: help tools setup lab db native test check selftest demo restart measure browser video narration stop release repeat
 help:
-	@echo "make tools | setup | demo | check | selftest | restart | measure | browser | video | release | repeat | stop"
+	@echo "make tools | setup | demo | check | selftest | restart | measure | browser | video | narration | release | repeat | stop"
 tools:
 	scripts/install_build_tools.sh
 setup: lab db native
@@ -44,6 +44,12 @@ browser:
 	python3 scripts/browser_smoke.py
 video:
 	python3 scripts/demo_video.py
+# Spoken narration clips for the video. Needs the piper-tts package and a Piper voice.
+#   PIPER_VOICE    path to the voice .onnx file (its .onnx.json sits next to it)
+#   NARRATION_DIR  folder for the clips and durations.json (default artifacts/narration)
+# Then record with NARRATION_DIR set, and join with: python3 scripts/narrate_video.py mux <video_dir> <voices_dir>
+narration:
+	python3 scripts/narrate_video.py voices $${NARRATION_DIR:-artifacts/narration}
 stop:
 	docker compose stop db
 release: native
