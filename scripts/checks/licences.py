@@ -19,7 +19,7 @@ SOURCE_SUFFIXES = {
 }
 SOURCE_NAMES = {
     "Makefile", "Dockerfile", ".formatter.exs", ".gitignore",
-    ".gitattributes", ".dockerignore", ".sobelow-conf",
+    ".gitattributes", ".dockerignore", ".sobelow-conf", "CODEOWNERS",
 }
 
 # Kinds that cannot carry a comment header, or are licence text or recorded output.
