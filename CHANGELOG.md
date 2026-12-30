@@ -43,6 +43,9 @@ If a release fixes a vulnerability that has a CVE, the notes for that release na
 - Formatting of `mix.exs` after the rename.
 - Setup failed, without saying why, when the lab folder path was longer than about 255 characters. A test now covers it.
 
+### Security
+- `plug` moves from 1.20.6 to 1.21.0 in `mix.lock`, for CVE-2026-155471 (EEF-CVE-2026-155471, low): every local user could read uploaded files in Plug's temporary directory. This application parses only `urlencoded` bodies and takes no uploads.
+
 ## [0.1.0] - 2026-12-19, imported prototype
 
 First commit. The prototype was written for this purpose and imported unchanged. See [PROVENANCE.md](PROVENANCE.md).
